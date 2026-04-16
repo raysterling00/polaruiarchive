@@ -14,8 +14,8 @@ let hidingNav
 let openApps = []
 
 let versionCodeName = "Esclera"
-let versionCode = "NP-260403"
-let versionName = "26.2.2"
+let versionCode = "NP-260404"
+let versionName = "26.2.3"
 let versionNameShorthand = "26"
 
 let password = localStorage.getItem("polar_pwd") ?? ""
@@ -26,6 +26,7 @@ let lightScheme = localStorage.getItem("polar_darkscheme") === "true"
 loa_txt = "PolarUI"
 loa_index = 0
 canEffectStartUp = true
+justPressedApp = ""
 
 const hasSeenSetup = localStorage.getItem("polar_setupseen") === "true"
 
@@ -342,13 +343,29 @@ const showDialoguePopUp = (title, btn1, cb1, btn2, cb2, btn3, cb3) => {
 const hideDialoguePopUp = () => $("dialoguebox").classList.add("hidden")
 
 // --- 6. app mngmnt ---
+// aux
+const getRealRect = (el) => {
+	const rect = el.getBoundingClientRect()
+	const scale = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sys-scale")) || 1
+
+	return {
+		top: rect.top / scale,
+		left: rect.left / scale,
+		width: rect.width / scale,
+		height: rect.height / scale,
+		bottom: rect.bottom / scale,
+		right: rect.right / scale
+	}
+}
+
 const openApp = (i, w) => {
 	const icon = i.currentTarget
 	const appWin = $(w)
 	const home = $("s_home")
 	const favs = $("h_fav_bar")
-	const rect = icon.getBoundingClientRect()
-	const screenRect = $("screen").getBoundingClientRect()
+	const rect = getRealRect(icon)
+	const screenRect = getRealRect($("screen"))
+
 	const centerX = rect.left + rect.width / 2 - screenRect.left
 	const centerY = rect.top + rect.height / 2 - screenRect.top
 
@@ -356,10 +373,6 @@ const openApp = (i, w) => {
 
 	appWin.classList.remove("hidden")
 	appWin.style.pointerEvents = "auto"
-	appWin.style.translate = "0% 20%"
-	setTimeout(() => {
-		appWin.style.translate = ""
-	}, 180)
 	navigator.vibrate(35)
 	home.classList.add("zoom-out")
 	favs.classList.add("zoom-out")
@@ -372,16 +385,16 @@ const openApp = (i, w) => {
 		openApps.push(w)
 	}
 }
-
 const closeApp = () => {
 	const views = $qa(".app_view")
 	const home = $("s_home")
+	const favs = $("h_fav_bar")
 	views.forEach((view) => {
 		view.style.pointerEvents = "none"
 		view.classList.add("hidden")
-		$("s_home").classList.remove("zoom-out")
-		$("h_fav_bar").classList.remove("zoom-out")
 	})
+	home.classList.remove("zoom-out")
+	favs.classList.remove("zoom-out")
 }
 
 // --- 7. swipe gestures ---
@@ -566,7 +579,7 @@ wallpaperInput.addEventListener("change", (e) => {
 			const ctx = canvas.getContext("2d")
 			ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
 
-			const compressed = canvas.toDataURL("image/jpeg", 0.85)
+			const compressed = canvas.toDataURL("image/jpeg", 0.8)
 
 			showDialoguePopUp(
 				"Select scope",

@@ -11,9 +11,10 @@
 	--sys-fifth: #0c111e;
 
 	/* local vars*/
-	--sys-height: 630px;
-	--sys-width: 300px;
-	--sys-radius: 49.5px;
+	--sys-height: 690px;
+	--sys-width: 320px;
+	--sys-radius: 54px;
+	--sys-scale: 0.885;
 
 	/* appearance parameters */
 	--sys-blur: 3px;
@@ -63,6 +64,7 @@ body {
 	text-align: center;
 	margin: 0;
 	font-family: "ProductSansMed", Verdana;
+	transform: scale(var(--sys-scale));
 }
 body.light {
 	color: black;
@@ -167,7 +169,7 @@ body.light {
 	transform: /* translate(-50%, -50%) */ none;
 	width: var(--sys-width);
 	height: var(--sys-height);
-	border: 2px solid black;
+	border: 4px solid black;
 	border-radius: var(--sys-radius);
 	background-image: var(--sys-bg-home);
 	background-color: #8ac6d0;
@@ -201,6 +203,7 @@ body.light {
 /* --- 4. system ui --- */
 #loading_screen {
 	display: flex;
+	flex-direction: column;
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -278,7 +281,7 @@ body.light {
 #h_st {
 	position: absolute;
 	top: 13.25px;
-	left: 17px;
+	left: 20px;
 	font-size: 17px;
 	transition: all 0.25s ease;
 	opacity: 1;
@@ -295,7 +298,7 @@ body.light {
 	display: flex;
 	align-items: center;
 	position: absolute;
-	right: 19.25px;
+	right: 21px;
 	top: 13.5px;
 	width: 32.5px;
 	height: 15px;
@@ -605,8 +608,8 @@ body.light {
 		opacity 0.4s ease;
 }
 #s_home.zoom-out {
-	transform: translateY(75%) scale(0.875);
-	opacity: 0.1;
+	transform: /*translateY(50%)*/ scale(0.875);
+	opacity: 1;
 	pointer-events: none;
 }
 .h_icon {
@@ -621,12 +624,27 @@ body.light {
 		transform 0.1s ease,
 		filter 0.2s ease,
 		height 0.35s ease,
-		width 0.35s ease;
+		width 0.35s ease,
+		top 0.3s ease,
+		left 0.3s ease,
+		position 0.3s ease,
+		translate 0.3s ease;
 	box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.1);
 }
 .h_icon:active {
 	transform: scale(0.95);
 	filter: brightness(0.8);
+}
+.h_widget {
+	width: 50px;
+	height: 50px;
+	border-radius: 12px;
+	border: none;
+	padding: 0;
+	cursor: pointer;
+	background: rgba(255, 255, 255, 0.2);
+	grid-column: 2/4;
+	grid-row: 2/4;
 }
 #h_fav_bar {
 	position: absolute;
@@ -647,8 +665,8 @@ body.light {
 		opacity 0.45s ease;
 }
 #h_fav_bar.zoom-out {
-	transform: translateY(75%) scale(0.875);
-	opacity: 0.1;
+	transform: /*translateY(50%)*/ scale(0.875);
+	opacity: 1;
 	pointer-events: none;
 }
 #h_fav_bar > * {
@@ -671,10 +689,9 @@ body.light {
 	border-radius: var(--sys-radius);
 	transition:
 		transform 0.425s cubic-bezier(0.34, 0, 0.2, 1),
-		opacity 0.4s linear,
-		width 0.4s ease,
-		height 0.4s ease,
-		border-radius 0.4s ease,
+		opacity 0.4s ease-out,
+		width 0.3s ease,
+		height 0.3s ease,
 		translate 0.4s ease;
 	transform-origin: center;
 	overflow: auto;
@@ -684,15 +701,15 @@ body.light {
 	padding-bottom: 50px;
 	scroll-behavior: smooth;
 	-webkit-overflow-scrolling: touch;
+	will-change: transform, translate, opacity;
 }
 .app_view:not(.hidden) {
 	pointer-events: auto;
 }
 .app_view.hidden {
 	opacity: 0;
-	border-radius: 100px;
 	pointer-events: none;
-	transform: scale(0.1);
+	transform: scale(0.125);
 }
 .subapp {
 	position: absolute;
